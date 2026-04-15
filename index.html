@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulaire de contact professionnel — simple, accessible et sécurisé.">
+    <meta name="author" content="TilioLgd">
+    <meta property="og:title" content="Formulaire de Contact Professionnel">
+    <meta property="og:description" content="Remplissez ce formulaire pour nous contacter. Réponse sous 48h.">
+    <meta property="og:type" content="website">
+    <title>Formulaire de Contact Professionnel</title>
+    <style>
+        /* ── Reset & Base ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-text: #1a1a2e;
+            --color-text-muted: #6b7280;
+            --color-primary: #2563eb;
+            --color-primary-hover: #1d4ed8;
+            --color-primary-light: #eff6ff;
+            --color-border: #d1d5db;
+            --color-border-focus: #2563eb;
+            --color-error: #dc2626;
+            --color-error-bg: #fef2f2;
+            --color-success: #16a34a;
+            --color-success-bg: #f0fdf4;
+            --radius: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+            --transition: 200ms ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Layout ── */
+        .container {
+            width: 100%;
+            max-width: 640px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text);
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ── Card ── */
+        .form-card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        /* ── Form Groups ── */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.375rem;
+        }
+
+        label .required {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+
+        /* ── Inputs ── */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            color: var(--color-text);
+            background: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius);
+            transition: border-color var(--transition), box-shadow var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-border-focus);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        input.error, select.error, textarea.error {
+            border-color: var(--color-error);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Select arrow */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid var(--color-text-muted);
+            pointer-events: none;
+        }
+
+        /* ── Checkbox / Radio ── */
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item input, .radio-item input {
+            margin-top: 3px;
+            accent-color: var(--color-primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-item span, .radio-item span {
+            font-size: 0.9rem;
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+
+        /* ── File Upload ── */
+        .file-upload-area {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color var(--transition), background var(--transition);
+        }
+
+        .file-upload-area:hover,
+        .file-upload-area.dragover {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+        }
+
+        .file-upload-area .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload-area p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .file-upload-area p strong {
+            color: var(--color-primary);
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--color-success);
+            font-weight: 500;
+        }
+
+        /* ── Error Messages ── */
+        .error-message {
+            font-size: 0.8rem;
+            color: var(--color-error);
+            margin-top: 0.25rem;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .error-message.visible {
+            display: flex;
+        }
+
+        /* ── Progress Bar ── */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: var(--color-border);
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            transition: all var(--transition);
+        }
+
+        .progress-step.active .step-circle {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: #fff;
+        }
+
+        .progress-step.completed .step-circle {
+            border-color: var(--color-success);
+            background: var(--color-success);
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--color-primary);
+        }
+
+        /* ── Sections ── */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 300ms ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--color-text);
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text-muted);
+            border: 1.5px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-text-muted);
+            color: var(--color-text);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 0.75rem;
+        }
+
+        /* ── Success State ── */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .success-screen.visible {
+            display: block;
+            animation: fadeIn 400ms ease;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--color-success-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .success-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--color-success);
+        }
+
+        .success-screen h2 {
+            font-size: 1.375rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-screen p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ── Character Count ── */
+        .char-count {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .char-count.warn { color: #f59e0b; }
+        .char-count.limit { color: var(--color-error); }
+
+        /* ── Accessibility ── */
+        :focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        /* ── Summary Table ── */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .summary-table th {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .summary-table td {
+            padding: 0.625rem 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .summary-table td:first-child {
+            font-weight: 500;
+            color: var(--color-text-muted);
+            width: 40%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Formulaire de Contact</h1>
+            <p>Remplissez ce formulaire et nous vous répondrons sous 48h.</p>
+        </header>
+
+        <div class="form-card">
+            <!-- Progress Bar -->
+            <div class="progress-bar" role="progressbar" aria-label="Progression du formulaire">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Identité</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Détails</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Confirmation</span>
+                </div>
+            </div>
+
+            <form id="contactForm" novalidate>
+                <!-- Step 1: Identity -->
+                <div class="form-section active" id="step1">
+                    <h2 class="section-title">Informations personnelles</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Jean" required autocomplete="given-name" aria-required="true">
+                            <div class="error-message" id="firstNameError">Veuillez saisir votre prénom.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Dupont" required autocomplete="family-name" aria-required="true">
+                            <div class="error-message" id="lastNameError">Veuillez saisir votre nom.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse email <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="jean.dupont@example.com" required autocomplete="email" aria-required="true">
+                        <div class="error-message" id="emailError">Veuillez saisir une adresse email valide.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+33 6 12 34 56 78" autocomplete="tel" pattern="[\+]?[\d\s\-\.]{7,20}">
+                        <div class="error-message" id="phoneError">Format de téléphone invalide.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Entreprise</label>
+                        <input type="text" id="company" name="company" placeholder="Nom de votre entreprise" autocomplete="organization">
+                    </div>
+
+                    <div class="btn-row">
+                        <div></div>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Suivant →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details -->
+                <div class="form-section" id="step2">
+                    <h2 class="section-title">Détails de votre demande</h2>
+
+                    <div class="form-group">
+                        <label for="subject">Objet <span class="required" aria-hidden="true">*</span></label>
+                        <div class="select-wrapper">
+                            <select id="subject" name="subject" required aria-required="true">
+                                <option value="" disabled selected>Sélectionnez un objet</option>
+                                <option value="information">Demande d'information</option>
+                                <option value="devis">Demande de devis</option>
+                                <option value="partenariat">Proposition de partenariat</option>
+                                <option value="support">Support technique</option>
+                                <option value="reclamation">Réclamation</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="error-message" id="subjectError">Veuillez sélectionner un objet.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priorité</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="basse"> <span>Basse — Pas urgent</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="normale" checked> <span>Normale — Délai standard</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="priority" value="haute"> <span>Haute — Urgent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" placeholder="Décrivez votre demande en détail..." required aria-required="true" maxlength="2000"></textarea>
+                        <div class="char-count"><span id="charCount">0</span> / 2000</div>
+                        <div class="error-message" id="messageError">Veuillez saisir votre message (minimum 10 caractères).</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredDate">Date de rappel souhaitée</label>
+                        <input type="date" id="preferredDate" name="preferredDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pièce jointe</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="upload-icon">📎</div>
+                            <p><strong>Cliquez pour choisir</strong> ou glissez-déposez</p>
+                            <p>PDF, JPG, PNG — 5 Mo max</p>
+                            <input type="file" id="fileInput" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Retour</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Suivant →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Summary & Confirm -->
+                <div class="form-section" id="step3">
+                    <h2 class="section-title">Récapitulatif</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Vérifiez les informations avant envoi.</p>
+
+                    <table class="summary-table">
+                        <tbody id="summaryBody"></tbody>
+                    </table>
+
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="consent" name="consent" required aria-required="true">
+                            <span>J'accepte que mes données soient traitées conformément à la <a href="#" style="color: var(--color-primary);">politique de confidentialité</a>. <span class="required" aria-hidden="true">*</span></span>
+                        </label>
+                        <div class="error-message" id="consentError">Vous devez accepter la politique de confidentialité.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <span>Je souhaite recevoir les actualités par email.</span>
+                        </label>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)">← Retour</button>
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Envoyer ma demande</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h2>Demande envoyée</h2>
+                <p>Merci pour votre message. Nous reviendrons vers vous dans les plus brefs délais.</p>
+                <button type="button" class="btn btn-primary" onclick="resetForm()">Nouveau formulaire</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 — Formulaire de contact professionnel</p>
+        </footer>
+    </div>
+
+    <script>
+        // ── State ──
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        // ── Navigation ──
+        function showStep(step) {
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            document.querySelectorAll('.progress-step').forEach(ps => {
+                const s = parseInt(ps.dataset.step);
+                ps.classList.remove('active', 'completed');
+                if (s === step) ps.classList.add('active');
+                else if (s < step) ps.classList.add('completed');
+            });
+
+            currentStep = step;
+            if (step === 3) buildSummary();
+        }
+
+        function nextStep(from) {
+            if (!validateStep(from)) return;
+            showStep(from + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(from) {
+            showStep(from - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── Validation ──
+        function validateStep(step) {
+            let valid = true;
+
+            if (step === 1) {
+                valid = validateField('firstName', v => v.trim().length > 0) & valid;
+                valid = validateField('lastName', v => v.trim().length > 0) & valid;
+                valid = validateField('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) & valid;
+
+                const phone = document.getElementById('phone');
+                if (phone.value.trim()) {
+                    valid = validateField('phone', v => /^[\+]?[\d\s\-\.]{7,20}$/.test(v)) & valid;
+                } else {
+                    clearError('phone');
+                }
+            }
+
+            if (step === 2) {
+                valid = validateField('subject', v => v !== '') & valid;
+                valid = validateField('message', v => v.trim().length >= 10) & valid;
+            }
+
+            return valid;
+        }
+
+        function validateField(id, test) {
+            const field = document.getElementById(id);
+            const errorEl = document.getElementById(id + 'Error');
+            if (!test(field.value)) {
+                field.classList.add('error');
+                if (errorEl) errorEl.classList.add('visible');
+                field.setAttribute('aria-invalid', 'true');
+                return false;
+            } else {
+                clearError(id);
+                return true;
+            }
+        }
+
+        function clearError(id) {
+            const field = document.getElementById(id);
+            const errorEl = document.getElementById(id + 'Error');
+            field.classList.remove('error');
+            if (errorEl) errorEl.classList.remove('visible');
+            field.removeAttribute('aria-invalid');
+        }
+
+        // Clear errors on input
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('input', () => clearError(el.id));
+            el.addEventListener('change', () => clearError(el.id));
+        });
+
+        // ── Character Count ──
+        const messageEl = document.getElementById('message');
+        const charCountEl = document.getElementById('charCount');
+
+        messageEl.addEventListener('input', () => {
+            const len = messageEl.value.length;
+            charCountEl.textContent = len;
+            const counter = charCountEl.parentElement;
+            counter.classList.remove('warn', 'limit');
+            if (len > 1800) counter.classList.add('limit');
+            else if (len > 1500) counter.classList.add('warn');
+        });
+
+        // ── File Upload ──
+        const fileArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileNameEl = document.getElementById('fileName');
+
+        fileArea.addEventListener('click', () => fileInput.click());
+
+        fileArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            fileArea.classList.add('dragover');
+        });
+
+        fileArea.addEventListener('dragleave', () => fileArea.classList.remove('dragover'));
+
+        fileArea.addEventListener('drop', e => {
+            e.preventDefault();
+            fileArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                showFileName();
+            }
+        });
+
+        fileInput.addEventListener('change', showFileName);
+
+        function showFileName() {
+            if (fileInput.files.length) {
+                const file = fileInput.files[0];
+                if (file.size > 5 * 1024 * 1024) {
+                    fileNameEl.textContent = '⚠ Fichier trop volumineux (max 5 Mo)';
+                    fileNameEl.style.color = 'var(--color-error)';
+                    fileInput.value = '';
+                    return;
+                }
+                fileNameEl.textContent = '✓ ' + file.name;
+                fileNameEl.style.color = 'var(--color-success)';
+            }
+        }
+
+        // ── Summary ──
+        function buildSummary() {
+            const subjectMap = {
+                'information': "Demande d'information",
+                'devis': 'Demande de devis',
+                'partenariat': 'Proposition de partenariat',
+                'support': 'Support technique',
+                'reclamation': 'Réclamation',
+                'autre': 'Autre'
+            };
+
+            const rows = [
+                ['Prénom', document.getElementById('firstName').value],
+                ['Nom', document.getElementById('lastName').value],
+                ['Email', document.getElementById('email').value],
+                ['Téléphone', document.getElementById('phone').value || '—'],
+                ['Entreprise', document.getElementById('company').value || '—'],
+                ['Objet', subjectMap[document.getElementById('subject').value] || '—'],
+                ['Priorité', document.querySelector('input[name="priority"]:checked')?.value || 'Normale'],
+                ['Message', document.getElementById('message').value],
+                ['Date souhaitée', document.getElementById('preferredDate').value || '—'],
+                ['Pièce jointe', fileInput.files.length ? fileInput.files[0].name : '—']
+            ];
+
+            const body = document.getElementById('summaryBody');
+            body.innerHTML = rows.map(([label, val]) => {
+                const displayVal = val.length > 100 ? val.substring(0, 100) + '…' : val;
+                return `<tr><td>${label}</td><td>${displayVal}</td></tr>`;
+            }).join('');
+        }
+
+        // ── Submit ──
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const consent = document.getElementById('consent');
+            const consentError = document.getElementById('consentError');
+
+            if (!consent.checked) {
+                consentError.classList.add('visible');
+                consent.setAttribute('aria-invalid', 'true');
+                return;
+            }
+            consentError.classList.remove('visible');
+            consent.removeAttribute('aria-invalid');
+
+            // Simulate submission
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Envoi en cours…';
+
+            setTimeout(() => {
+                document.getElementById('contactForm').style.display = 'none';
+                document.querySelector('.progress-bar').style.display = 'none';
+                document.getElementById('successScreen').classList.add('visible');
+            }, 1200);
+        });
+
+        // ── Reset ──
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').style.display = 'block';
+            document.querySelector('.progress-bar').style.display = 'flex';
+            document.getElementById('successScreen').classList.remove('visible');
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').textContent = 'Envoyer ma demande';
+            fileNameEl.textContent = '';
+            charCountEl.textContent = '0';
+            showStep(1);
+        }
+
+        // ── Set min date to today ──
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+    </script>
+</body>
+</html>
