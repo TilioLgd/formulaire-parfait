@@ -1,886 +1,1035 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Formulaire de contact professionnel — simple, accessible et sécurisé.">
-    <meta name="author" content="TilioLgd">
-    <meta property="og:title" content="Formulaire de Contact Professionnel">
-    <meta property="og:description" content="Remplissez ce formulaire pour nous contacter. Réponse sous 48h.">
-    <meta property="og:type" content="website">
-    <title>Formulaire de Contact Professionnel</title>
-    <style>
-        /* ── Reset & Base ── */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --color-bg: #f8f9fa;
-            --color-surface: #ffffff;
-            --color-text: #1a1a2e;
-            --color-text-muted: #6b7280;
-            --color-primary: #2563eb;
-            --color-primary-hover: #1d4ed8;
-            --color-primary-light: #eff6ff;
-            --color-border: #d1d5db;
-            --color-border-focus: #2563eb;
-            --color-error: #dc2626;
-            --color-error-bg: #fef2f2;
-            --color-success: #16a34a;
-            --color-success-bg: #f0fdf4;
-            --radius: 8px;
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-            --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
-            --transition: 200ms ease;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ── Layout ── */
-        .container {
-            width: 100%;
-            max-width: 640px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        header h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--color-text);
-            letter-spacing: -0.025em;
-            margin-bottom: 0.5rem;
-        }
-
-        header p {
-            color: var(--color-text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* ── Card ── */
-        .form-card {
-            background: var(--color-surface);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(0,0,0,0.04);
-        }
-
-        /* ── Form Groups ── */
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        @media (max-width: 500px) {
-            .form-row { grid-template-columns: 1fr; }
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-            position: relative;
-        }
-
-        label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: 0.375rem;
-        }
-
-        label .required {
-            color: var(--color-error);
-            margin-left: 2px;
-        }
-
-        /* ── Inputs ── */
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="url"],
-        input[type="date"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 0.625rem 0.875rem;
-            font-size: 0.9375rem;
-            font-family: inherit;
-            color: var(--color-text);
-            background: var(--color-surface);
-            border: 1.5px solid var(--color-border);
-            border-radius: var(--radius);
-            transition: border-color var(--transition), box-shadow var(--transition);
-            appearance: none;
-            -webkit-appearance: none;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--color-border-focus);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: #9ca3af;
-        }
-
-        input.error, select.error, textarea.error {
-            border-color: var(--color-error);
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* Select arrow */
-        .select-wrapper {
-            position: relative;
-        }
-        .select-wrapper::after {
-            content: '';
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 0;
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent;
-            border-top: 5px solid var(--color-text-muted);
-            pointer-events: none;
-        }
-
-        /* ── Checkbox / Radio ── */
-        .checkbox-group, .radio-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .checkbox-item, .radio-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            cursor: pointer;
-        }
-
-        .checkbox-item input, .radio-item input {
-            margin-top: 3px;
-            accent-color: var(--color-primary);
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-        }
-
-        .checkbox-item span, .radio-item span {
-            font-size: 0.9rem;
-            color: var(--color-text);
-            line-height: 1.4;
-        }
-
-        /* ── File Upload ── */
-        .file-upload-area {
-            border: 2px dashed var(--color-border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            text-align: center;
-            cursor: pointer;
-            transition: border-color var(--transition), background var(--transition);
-        }
-
-        .file-upload-area:hover,
-        .file-upload-area.dragover {
-            border-color: var(--color-primary);
-            background: var(--color-primary-light);
-        }
-
-        .file-upload-area .upload-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .file-upload-area p {
-            font-size: 0.875rem;
-            color: var(--color-text-muted);
-        }
-
-        .file-upload-area p strong {
-            color: var(--color-primary);
-        }
-
-        .file-upload-area input[type="file"] {
-            display: none;
-        }
-
-        .file-name {
-            margin-top: 0.5rem;
-            font-size: 0.8rem;
-            color: var(--color-success);
-            font-weight: 500;
-        }
-
-        /* ── Error Messages ── */
-        .error-message {
-            font-size: 0.8rem;
-            color: var(--color-error);
-            margin-top: 0.25rem;
-            display: none;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .error-message.visible {
-            display: flex;
-        }
-
-        /* ── Progress Bar ── */
-        .progress-bar {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .progress-bar::before {
-            content: '';
-            position: absolute;
-            top: 15px;
-            left: 40px;
-            right: 40px;
-            height: 2px;
-            background: var(--color-border);
-        }
-
-        .progress-step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            z-index: 1;
-        }
-
-        .step-circle {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--color-surface);
-            border: 2px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--color-text-muted);
-            transition: all var(--transition);
-        }
-
-        .progress-step.active .step-circle {
-            border-color: var(--color-primary);
-            background: var(--color-primary);
-            color: #fff;
-        }
-
-        .progress-step.completed .step-circle {
-            border-color: var(--color-success);
-            background: var(--color-success);
-            color: #fff;
-        }
-
-        .step-label {
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-            font-weight: 500;
-        }
-
-        .progress-step.active .step-label {
-            color: var(--color-primary);
-        }
-
-        /* ── Sections ── */
-        .form-section {
-            display: none;
-        }
-
-        .form-section.active {
-            display: block;
-            animation: fadeIn 300ms ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 1.25rem;
-            color: var(--color-text);
-        }
-
-        /* ── Buttons ── */
-        .btn-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .btn {
-            padding: 0.625rem 1.5rem;
-            border-radius: var(--radius);
-            font-size: 0.9375rem;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all var(--transition);
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--color-primary);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: var(--color-primary-hover);
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--color-text-muted);
-            border: 1.5px solid var(--color-border);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--color-text-muted);
-            color: var(--color-text);
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .btn-full {
-            width: 100%;
-            padding: 0.75rem;
-        }
-
-        /* ── Success State ── */
-        .success-screen {
-            display: none;
-            text-align: center;
-            padding: 3rem 1rem;
-        }
-
-        .success-screen.visible {
-            display: block;
-            animation: fadeIn 400ms ease;
-        }
-
-        .success-icon {
-            width: 64px;
-            height: 64px;
-            background: var(--color-success-bg);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-        }
-
-        .success-icon svg {
-            width: 32px;
-            height: 32px;
-            stroke: var(--color-success);
-        }
-
-        .success-screen h2 {
-            font-size: 1.375rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .success-screen p {
-            color: var(--color-text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        /* ── Footer ── */
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            font-size: 0.8rem;
-            color: var(--color-text-muted);
-        }
-
-        /* ── Character Count ── */
-        .char-count {
-            text-align: right;
-            font-size: 0.75rem;
-            color: var(--color-text-muted);
-            margin-top: 0.25rem;
-        }
-
-        .char-count.warn { color: #f59e0b; }
-        .char-count.limit { color: var(--color-error); }
-
-        /* ── Accessibility ── */
-        :focus-visible {
-            outline: 2px solid var(--color-primary);
-            outline-offset: 2px;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0,0,0,0);
-            border: 0;
-        }
-
-        /* ── Summary Table ── */
-        .summary-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            text-align: left;
-        }
-
-        .summary-table th {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .summary-table td {
-            padding: 0.625rem 0;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #f3f4f6;
-        }
-
-        .summary-table td:first-child {
-            font-weight: 500;
-            color: var(--color-text-muted);
-            width: 40%;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide des pièces à joindre — Bons de commande · DCP UNICAEN</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f0f4f9;
+    color: #1a2233;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── Shell ── */
+  .shell {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #1b3a6b 0%, #2563b0 100%);
+    border-radius: 14px;
+    padding: 1.75rem 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .header-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .header-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .header-text p {
+    font-size: 13px;
+    opacity: .75;
+    line-height: 1.5;
+  }
+  .header-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    padding: 3px 10px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  /* ── Card principale ── */
+  .card-main {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(26,34,51,.08), 0 0 0 1px rgba(26,34,51,.06);
+    padding: 1.75rem 1.75rem 1.5rem;
+  }
+
+  /* ── Barre de progression ── */
+  .prog-wrap { margin-bottom: 1.5rem; }
+  .prog-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8494aa;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .prog {
+    height: 5px;
+    background: #e8eef6;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .prog-b {
+    height: 100%;
+    background: linear-gradient(90deg, #2563b0, #3b82f6);
+    border-radius: 3px;
+    transition: width .35s ease;
+  }
+
+  /* ── Fil d'Ariane ── */
+  .bc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 1.25rem;
+    min-height: 22px;
+  }
+  .bc-i {
+    font-size: 11px;
+    color: #8494aa;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .bc-i::after { content: "›"; opacity: .5; }
+  .bc-i:last-child::after { display: none; }
+  .bc-i span {
+    background: #f0f4f9;
+    color: #4a5568;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+
+  /* ── Étapes ── */
+  .step { display: none; }
+  .step.active { display: block; }
+
+  .q-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #2563b0;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a2233;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  /* ── Options boutons ── */
+  .opts { display: flex; flex-direction: column; gap: 9px; }
+
+  .ob {
+    background: #fff;
+    border: 1.5px solid #dde5f0;
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a2233;
+    line-height: 1.45;
+    transition: background .15s, border-color .15s, box-shadow .15s, transform .1s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ob::before {
+    content: "";
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #c8d5e8;
+    background: #f0f4f9;
+    transition: border-color .15s, background .15s;
+  }
+  .ob:hover {
+    background: #f5f8ff;
+    border-color: #2563b0;
+    box-shadow: 0 2px 8px rgba(37,99,176,.12);
+    transform: translateY(-1px);
+  }
+  .ob:hover::before {
+    border-color: #2563b0;
+    background: #dbeafe;
+  }
+  .ob .ob-text { flex: 1; }
+  .ob small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8494aa;
+    margin-top: 3px;
+  }
+  .ob .ob-arrow {
+    font-size: 16px;
+    color: #c8d5e8;
+    transition: color .15s;
+  }
+  .ob:hover .ob-arrow { color: #2563b0; }
+
+  /* ── Carte résultat ── */
+  .res-card {
+    border-radius: 12px;
+    border: 1.5px solid #dde5f0;
+    overflow: hidden;
+  }
+  .res-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .res-header.ok   { background: #f0fdf4; border-bottom: 1.5px solid #bbf7d0; }
+  .res-header.info { background: #eff6ff; border-bottom: 1.5px solid #bfdbfe; }
+  .res-header.warn { background: #fffbeb; border-bottom: 1.5px solid #fde68a; }
+  .res-header.ref  { background: #fef2f2; border-bottom: 1.5px solid #fecaca; }
+
+  .res-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .res-header.ok   .res-icon { background: #dcfce7; }
+  .res-header.info .res-icon { background: #dbeafe; }
+  .res-header.warn .res-icon { background: #fef3c7; }
+  .res-header.ref  .res-icon { background: #fee2e2; }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .badge.ok   { color: #15803d; }
+  .badge.info { color: #1d4ed8; }
+  .badge.warn { color: #b45309; }
+  .badge.ref  { color: #b91c1c; }
+
+  .res-body { padding: 16px 18px 18px; background: #fff; }
+  .c-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a2233;
+    margin-bottom: 6px;
+  }
+  .c-body {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .c-body strong { color: #1a2233; }
+
+  /* ── Liste PJ ── */
+  .pj-section { margin-top: 12px; }
+  .pj-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #8494aa;
+    margin-bottom: 8px;
+  }
+  .pj-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .pj-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .pj-item .pj-bullet {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .pj-item.none  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .pj-item.std   { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .pj-item.ref   { background: #fef9f0; color: #92400e; border: 1px solid #fde68a; }
+  .pj-item.alt   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .pj-item.none .pj-bullet { background: #dcfce7; }
+  .pj-item.std  .pj-bullet { background: #dbeafe; }
+  .pj-item.ref  .pj-bullet { background: #fef3c7; }
+  .pj-item.alt  .pj-bullet { background: #fee2e2; }
+
+  /* ── Note ── */
+  .note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-left: 3px solid #cbd5e1;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.65;
+  }
+  .note strong { color: #475569; }
+
+  /* ── Navigation ── */
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e8eef6;
+  }
+  .btn-nav {
+    border: 1.5px solid #dde5f0;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+    cursor: pointer;
+    background: #fff;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-nav:hover { background: #f0f4f9; border-color: #b0c0d8; }
+  .btn-nav.primary {
+    background: #2563b0;
+    color: #fff;
+    border-color: #2563b0;
+  }
+  .btn-nav.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 11.5px;
+    color: #a0aec0;
+    letter-spacing: .02em;
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Formulaire de Contact</h1>
-            <p>Remplissez ce formulaire et nous vous répondrons sous 48h.</p>
-        </header>
 
-        <div class="form-card">
-            <!-- Progress Bar -->
-            <div class="progress-bar" role="progressbar" aria-label="Progression du formulaire">
-                <div class="progress-step active" data-step="1">
-                    <div class="step-circle">1</div>
-                    <span class="step-label">Identité</span>
-                </div>
-                <div class="progress-step" data-step="2">
-                    <div class="step-circle">2</div>
-                    <span class="step-label">Détails</span>
-                </div>
-                <div class="progress-step" data-step="3">
-                    <div class="step-circle">3</div>
-                    <span class="step-label">Confirmation</span>
-                </div>
-            </div>
+<div class="shell">
 
-            <form id="contactForm" novalidate>
-                <!-- Step 1: Identity -->
-                <div class="form-section active" id="step1">
-                    <h2 class="section-title">Informations personnelles</h2>
+  <!-- En-tête -->
+  <div class="header">
+    <div class="header-icon">📋</div>
+    <div class="header-text">
+      <h1>Guide des pièces à joindre aux bons de commande</h1>
+      <p>Répondez aux questions pour connaître les pièces à joindre à votre BC.</p>
+    </div>
+    <span class="header-badge">DCP · UNICAEN</span>
+  </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="firstName">Prénom <span class="required" aria-hidden="true">*</span></label>
-                            <input type="text" id="firstName" name="firstName" placeholder="Jean" required autocomplete="given-name" aria-required="true">
-                            <div class="error-message" id="firstNameError">Veuillez saisir votre prénom.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="lastName">Nom <span class="required" aria-hidden="true">*</span></label>
-                            <input type="text" id="lastName" name="lastName" placeholder="Dupont" required autocomplete="family-name" aria-required="true">
-                            <div class="error-message" id="lastNameError">Veuillez saisir votre nom.</div>
-                        </div>
-                    </div>
+  <!-- Carte principale -->
+  <div class="card-main">
 
-                    <div class="form-group">
-                        <label for="email">Adresse email <span class="required" aria-hidden="true">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="jean.dupont@example.com" required autocomplete="email" aria-required="true">
-                        <div class="error-message" id="emailError">Veuillez saisir une adresse email valide.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone">Téléphone</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+33 6 12 34 56 78" autocomplete="tel" pattern="[\+]?[\d\s\-\.]{7,20}">
-                        <div class="error-message" id="phoneError">Format de téléphone invalide.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="company">Entreprise</label>
-                        <input type="text" id="company" name="company" placeholder="Nom de votre entreprise" autocomplete="organization">
-                    </div>
-
-                    <div class="btn-row">
-                        <div></div>
-                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Suivant →</button>
-                    </div>
-                </div>
-
-                <!-- Step 2: Details -->
-                <div class="form-section" id="step2">
-                    <h2 class="section-title">Détails de votre demande</h2>
-
-                    <div class="form-group">
-                        <label for="subject">Objet <span class="required" aria-hidden="true">*</span></label>
-                        <div class="select-wrapper">
-                            <select id="subject" name="subject" required aria-required="true">
-                                <option value="" disabled selected>Sélectionnez un objet</option>
-                                <option value="information">Demande d'information</option>
-                                <option value="devis">Demande de devis</option>
-                                <option value="partenariat">Proposition de partenariat</option>
-                                <option value="support">Support technique</option>
-                                <option value="reclamation">Réclamation</option>
-                                <option value="autre">Autre</option>
-                            </select>
-                        </div>
-                        <div class="error-message" id="subjectError">Veuillez sélectionner un objet.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="priority">Priorité</label>
-                        <div class="radio-group">
-                            <label class="radio-item">
-                                <input type="radio" name="priority" value="basse"> <span>Basse — Pas urgent</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="priority" value="normale" checked> <span>Normale — Délai standard</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="priority" value="haute"> <span>Haute — Urgent</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
-                        <textarea id="message" name="message" placeholder="Décrivez votre demande en détail..." required aria-required="true" maxlength="2000"></textarea>
-                        <div class="char-count"><span id="charCount">0</span> / 2000</div>
-                        <div class="error-message" id="messageError">Veuillez saisir votre message (minimum 10 caractères).</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="preferredDate">Date de rappel souhaitée</label>
-                        <input type="date" id="preferredDate" name="preferredDate">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Pièce jointe</label>
-                        <div class="file-upload-area" id="fileUploadArea">
-                            <div class="upload-icon">📎</div>
-                            <p><strong>Cliquez pour choisir</strong> ou glissez-déposez</p>
-                            <p>PDF, JPG, PNG — 5 Mo max</p>
-                            <input type="file" id="fileInput" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-                            <div class="file-name" id="fileName"></div>
-                        </div>
-                    </div>
-
-                    <div class="btn-row">
-                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Retour</button>
-                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Suivant →</button>
-                    </div>
-                </div>
-
-                <!-- Step 3: Summary & Confirm -->
-                <div class="form-section" id="step3">
-                    <h2 class="section-title">Récapitulatif</h2>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Vérifiez les informations avant envoi.</p>
-
-                    <table class="summary-table">
-                        <tbody id="summaryBody"></tbody>
-                    </table>
-
-                    <div class="form-group" style="margin-top: 1.5rem;">
-                        <label class="checkbox-item">
-                            <input type="checkbox" id="consent" name="consent" required aria-required="true">
-                            <span>J'accepte que mes données soient traitées conformément à la <a href="#" style="color: var(--color-primary);">politique de confidentialité</a>. <span class="required" aria-hidden="true">*</span></span>
-                        </label>
-                        <div class="error-message" id="consentError">Vous devez accepter la politique de confidentialité.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="checkbox-item">
-                            <input type="checkbox" id="newsletter" name="newsletter">
-                            <span>Je souhaite recevoir les actualités par email.</span>
-                        </label>
-                    </div>
-
-                    <div class="btn-row">
-                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)">← Retour</button>
-                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Envoyer ma demande</button>
-                    </div>
-                </div>
-            </form>
-
-            <!-- Success -->
-            <div class="success-screen" id="successScreen">
-                <div class="success-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                </div>
-                <h2>Demande envoyée</h2>
-                <p>Merci pour votre message. Nous reviendrons vers vous dans les plus brefs délais.</p>
-                <button type="button" class="btn btn-primary" onclick="resetForm()">Nouveau formulaire</button>
-            </div>
-        </div>
-
-        <footer>
-            <p>© 2026 — Formulaire de contact professionnel</p>
-        </footer>
+    <!-- Progression -->
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span id="prog-text">Démarrage</span>
+        <span id="prog-pct">0 %</span>
+      </div>
+      <div class="prog"><div class="prog-b" id="pb" style="width:5%"></div></div>
     </div>
 
-    <script>
-        // ── State ──
-        let currentStep = 1;
-        const totalSteps = 3;
+    <!-- Fil d'Ariane -->
+    <div class="bc" id="bc"></div>
 
-        // ── Navigation ──
-        function showStep(step) {
-            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
-            document.getElementById('step' + step).classList.add('active');
+    <!-- ══ ÉTAPE 1 ══ -->
+    <div class="step active" id="s0">
+      <p class="q-tag">Étape 1 · Type de commande</p>
+      <p class="q-text">Quel est le type de votre commande ?</p>
+      <div class="opts">
+        <button class="ob" onclick="go('marche','Commande sur marché')">
+          <span class="ob-text">Commande sur marché</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="go('achat','Achat simple (hors marché)')">
+          <span class="ob-text">Achat simple <small>Hors marché</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-            document.querySelectorAll('.progress-step').forEach(ps => {
-                const s = parseInt(ps.dataset.step);
-                ps.classList.remove('active', 'completed');
-                if (s === step) ps.classList.add('active');
-                else if (s < step) ps.classList.add('completed');
-            });
+    <!-- ══ MARCHÉ : étape 2 ══ -->
+    <div class="step" id="s-marche">
+      <p class="q-tag">Étape 2 · Situation sur marché</p>
+      <p class="q-text">Quelle est la situation de votre commande sur marché ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-m-bpu')">
+          <span class="ob-text">Tarif connu dans le BPU du marché <small>Bordereau des Prix Unitaires — ex : matériel audiovisuel</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-complexe')">
+          <span class="ob-text">Tarif connu mais commande complexe <small>Ex : produits chimiques</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-hors-bpu')">
+          <span class="ob-text">Tarif inconnu — hors BPU — fournisseur unique <small>Ex : mobilier de bureau</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-cadre')">
+          <span class="ob-text">Accord-cadre multi-attributaires <small>Ex : location d'autocar</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="go('marche-part','Cas particulier marché')">
+          <span class="ob-text">Cas particulier <small>Voyage, informatique, travaux…</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-            currentStep = step;
-            if (step === 3) buildSummary();
-        }
+    <!-- ══ MARCHÉ : cas particuliers étape 3 ══ -->
+    <div class="step" id="s-marche-part">
+      <p class="q-tag">Étape 3 · Cas particulier marché</p>
+      <p class="q-text">De quel type de marché particulier s'agit-il ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-m-voyage-on')">
+          <span class="ob-text">Marché de voyage — online <small>Ex : billet de train</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-voyage-off')">
+          <span class="ob-text">Marché de voyage — offline <small>Ex : hôtel</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-info')">
+          <span class="ob-text">Matériel informatique <small>Ex : PC portable</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-travaux-sans')">
+          <span class="ob-text">Marché de travaux — la notification ne vaut pas OS de démarrage</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-m-travaux-avec')">
+          <span class="ob-text">Marché de travaux — la notification vaut OS de démarrage</span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-        function nextStep(from) {
-            if (!validateStep(from)) return;
-            showStep(from + 1);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    <!-- ══ ACHAT : étape 2 ══ -->
+    <div class="step" id="s-achat">
+      <p class="q-tag">Étape 2 · Type d'achat</p>
+      <p class="q-text">De quel type d'achat s'agit-il ?</p>
+      <div class="opts">
+        <button class="ob" onclick="go('achat-gen','Cas général')">
+          <span class="ob-text">Cas général</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="go('achat-part','Cas particulier achat')">
+          <span class="ob-text">Cas particulier achat <small>Centrale d'achat, dérogation, exclusivité, repas, carte achat…</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-        function prevStep(from) {
-            showStep(from - 1);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    <!-- ══ ACHAT GÉNÉRAL : étape 3 ══ -->
+    <div class="step" id="s-achat-gen">
+      <p class="q-tag">Étape 3 · Nature de la commande</p>
+      <p class="q-text">Quelle est la nature de votre commande ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-a-recherche')">
+          <span class="ob-text">Commande sur contrat de recherche <small>Inférieure à 40 000 € HT</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-a-justifiable')">
+          <span class="ob-text">Commande sur financement justifiable <small>Inférieure à 40 000 € HT</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="go('achat-autre','Autre commande')">
+          <span class="ob-text">Autre commande <small>Ni contrat de recherche, ni financement justifiable</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-        // ── Validation ──
-        function validateStep(step) {
-            let valid = true;
+    <!-- ══ ACHAT AUTRE : étape 4 ══ -->
+    <div class="step" id="s-achat-autre">
+      <p class="q-tag">Étape 3 · Montant de la commande</p>
+      <p class="q-text">Quel est le montant de votre commande ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-a-inf15')">
+          <span class="ob-text">Inférieure à 15 000 € HT</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-a-15-40')">
+          <span class="ob-text">De 15 000 € à 39 999 € HT</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-a-sup40')">
+          <span class="ob-text">40 000 € HT ou plus</span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-            if (step === 1) {
-                valid = validateField('firstName', v => v.trim().length > 0) & valid;
-                valid = validateField('lastName', v => v.trim().length > 0) & valid;
-                valid = validateField('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) & valid;
+    <!-- ══ ACHAT CAS PARTICULIER : étape 3 ══ -->
+    <div class="step" id="s-achat-part">
+      <p class="q-tag">Étape 3 · Cas particulier achat</p>
+      <p class="q-text">Quel est le cas particulier applicable ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-ap-centrale')">
+          <span class="ob-text">Commande via centrale d'achat <small>Ex : UGAP — quel que soit le montant</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-ap-derog')">
+          <span class="ob-text">Dérogation à un marché <small>Le fournisseur du marché n'est pas en capacité de répondre</small></span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-ap-exclu')">
+          <span class="ob-text">Exclusivité hors financement justifiable</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-ap-repas')">
+          <span class="ob-text">Repas de travail</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="go('carte','Carte achat')">
+          <span class="ob-text">Carte achat</span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-                const phone = document.getElementById('phone');
-                if (phone.value.trim()) {
-                    valid = validateField('phone', v => /^[\+]?[\d\s\-\.]{7,20}$/.test(v)) & valid;
-                } else {
-                    clearError('phone');
-                }
-            }
+    <!-- ══ CARTE ACHAT : étape 4 ══ -->
+    <div class="step" id="s-carte">
+      <p class="q-tag">Étape 3 · Carte achat</p>
+      <p class="q-text">Votre paiement par carte achat concerne-t-il un repas de travail ?</p>
+      <div class="opts">
+        <button class="ob" onclick="show('c-ap-carte')">
+          <span class="ob-text">Non — achat standard</span>
+          <span class="ob-arrow">›</span>
+        </button>
+        <button class="ob" onclick="show('c-ap-carte-repas')">
+          <span class="ob-text">Oui — repas de travail</span>
+          <span class="ob-arrow">›</span>
+        </button>
+      </div>
+    </div>
 
-            if (step === 2) {
-                valid = validateField('subject', v => v !== '') & valid;
-                valid = validateField('message', v => v.trim().length >= 10) & valid;
-            }
+    <!-- ══════════════════════════════ CONCLUSIONS ══════════════════════════════ -->
 
-            return valid;
-        }
+    <!-- Marché BPU -->
+    <div class="step" id="c-m-bpu">
+      <div class="res-card">
+        <div class="res-header ok">
+          <div class="res-icon">✅</div>
+          <span class="badge ok">Aucune pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Tarif connu dans le BPU — cas général</p>
+          <p class="c-body">Aucune pièce jointe n'est nécessaire. Toutefois, le bon de commande doit être <strong>suffisamment explicite</strong> pour identifier clairement la prestation ou le produit commandé.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item none"><div class="pj-bullet">—</div>Aucune pièce jointe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        function validateField(id, test) {
-            const field = document.getElementById(id);
-            const errorEl = document.getElementById(id + 'Error');
-            if (!test(field.value)) {
-                field.classList.add('error');
-                if (errorEl) errorEl.classList.add('visible');
-                field.setAttribute('aria-invalid', 'true');
-                return false;
-            } else {
-                clearError(id);
-                return true;
-            }
-        }
+    <!-- Marché complexe -->
+    <div class="step" id="c-m-complexe">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Tarif connu mais commande complexe</p>
+          <p class="c-body">Le devis du fournisseur est nécessaire pour justifier la complexité tarifaire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        function clearError(id) {
-            const field = document.getElementById(id);
-            const errorEl = document.getElementById(id + 'Error');
-            field.classList.remove('error');
-            if (errorEl) errorEl.classList.remove('visible');
-            field.removeAttribute('aria-invalid');
-        }
+    <!-- Marché hors BPU -->
+    <div class="step" id="c-m-hors-bpu">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Tarif inconnu — hors BPU — fournisseur unique</p>
+          <p class="c-body">Le tarif n'étant pas référencé dans le BPU, un devis du fournisseur est obligatoire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        // Clear errors on input
-        document.querySelectorAll('input, select, textarea').forEach(el => {
-            el.addEventListener('input', () => clearError(el.id));
-            el.addEventListener('change', () => clearError(el.id));
-        });
+    <!-- Accord cadre -->
+    <div class="step" id="c-m-cadre">
+      <div class="res-card">
+        <div class="res-header warn">
+          <div class="res-icon">⚠️</div>
+          <span class="badge warn">Vérification requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Accord-cadre multi-attributaires</p>
+          <p class="c-body">Les pièces jointes dépendent des clauses propres à l'accord-cadre concerné. Consultez le document contractuel de l'accord-cadre pour connaître les justificatifs à fournir.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item ref"><div class="pj-bullet">→</div>Se référer aux clauses de l'accord-cadre</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        // ── Character Count ──
-        const messageEl = document.getElementById('message');
-        const charCountEl = document.getElementById('charCount');
+    <!-- Voyage online -->
+    <div class="step" id="c-m-voyage-on">
+      <div class="res-card">
+        <div class="res-header ok">
+          <div class="res-icon">✅</div>
+          <span class="badge ok">Aucune pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Marché de voyage — online</p>
+          <p class="c-body">Pour les achats de voyage réalisés en ligne (ex : billet de train), aucune pièce jointe n'est nécessaire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item none"><div class="pj-bullet">—</div>Aucune pièce jointe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        messageEl.addEventListener('input', () => {
-            const len = messageEl.value.length;
-            charCountEl.textContent = len;
-            const counter = charCountEl.parentElement;
-            counter.classList.remove('warn', 'limit');
-            if (len > 1800) counter.classList.add('limit');
-            else if (len > 1500) counter.classList.add('warn');
-        });
+    <!-- Voyage offline -->
+    <div class="step" id="c-m-voyage-off">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Marché de voyage — offline</p>
+          <p class="c-body">Pour les achats de voyage réalisés hors ligne (ex : hôtel), un devis du fournisseur est requis.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        // ── File Upload ──
-        const fileArea = document.getElementById('fileUploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const fileNameEl = document.getElementById('fileName');
+    <!-- Informatique -->
+    <div class="step" id="c-m-info">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Matériel informatique</p>
+          <p class="c-body">Pour tout achat de matériel informatique (ex : PC portable), le devis doit être établi et transmis via la DSI.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis via la DSI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        fileArea.addEventListener('click', () => fileInput.click());
+    <!-- Travaux sans OS -->
+    <div class="step" id="c-m-travaux-sans">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Marché de travaux — notification ≠ OS de démarrage</p>
+          <p class="c-body">La notification du marché ne valant pas ordre de service de démarrage, un OS de démarrage distinct est obligatoire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>OS (Ordre de service) de démarrage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        fileArea.addEventListener('dragover', e => {
-            e.preventDefault();
-            fileArea.classList.add('dragover');
-        });
+    <!-- Travaux avec OS -->
+    <div class="step" id="c-m-travaux-avec">
+      <div class="res-card">
+        <div class="res-header ok">
+          <div class="res-icon">✅</div>
+          <span class="badge ok">Aucune pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Marché de travaux — notification = OS de démarrage</p>
+          <p class="c-body">La notification du marché valant ordre de service de démarrage, aucune pièce jointe supplémentaire n'est nécessaire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item none"><div class="pj-bullet">—</div>Aucune pièce jointe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        fileArea.addEventListener('dragleave', () => fileArea.classList.remove('dragover'));
+    <!-- Achat recherche -->
+    <div class="step" id="c-a-recherche">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">2 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Commande sur contrat de recherche (&lt; 40 000 € HT)</p>
+          <p class="c-body">Deux documents sont nécessaires pour justifier la commande.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur retenu</div>
+              <div class="pj-item std"><div class="pj-bullet">2</div>Preuve de mise en concurrence</div>
+            </div>
+          </div>
+          <div class="note"><strong>Preuve de mise en concurrence :</strong> devis, demande/proposition par mail (y compris refus), scan de catalogue, copie écran d'un site en ligne, ou tout moyen prouvant la comparaison des offres.</div>
+        </div>
+      </div>
+    </div>
 
-        fileArea.addEventListener('drop', e => {
-            e.preventDefault();
-            fileArea.classList.remove('dragover');
-            if (e.dataTransfer.files.length) {
-                fileInput.files = e.dataTransfer.files;
-                showFileName();
-            }
-        });
+    <!-- Achat financement justifiable -->
+    <div class="step" id="c-a-justifiable">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">2 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Commande sur financement justifiable (&lt; 40 000 € HT)</p>
+          <p class="c-body">Deux documents sont nécessaires pour justifier la commande.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur retenu</div>
+              <div class="pj-item std"><div class="pj-bullet">2</div>Preuve de mise en concurrence</div>
+            </div>
+          </div>
+          <div class="note"><strong>Preuve de mise en concurrence :</strong> devis, demande/proposition par mail (y compris refus), scan de catalogue, copie écran d'un site en ligne, ou tout moyen prouvant la comparaison des offres.</div>
+        </div>
+      </div>
+    </div>
 
-        fileInput.addEventListener('change', showFileName);
+    <!-- Achat < 15k -->
+    <div class="step" id="c-a-inf15">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Autre commande — inférieure à 15 000 € HT</p>
+          <p class="c-body">Un seul devis suffit. Un comparatif des prix reste néanmoins conseillé.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur retenu</div>
+            </div>
+          </div>
+          <div class="note">Bien que non obligatoire, il est conseillé de comparer les offres de plusieurs fournisseurs (art. R2122-8 du code de la commande publique).</div>
+        </div>
+      </div>
+    </div>
 
-        function showFileName() {
-            if (fileInput.files.length) {
-                const file = fileInput.files[0];
-                if (file.size > 5 * 1024 * 1024) {
-                    fileNameEl.textContent = '⚠ Fichier trop volumineux (max 5 Mo)';
-                    fileNameEl.style.color = 'var(--color-error)';
-                    fileInput.value = '';
-                    return;
-                }
-                fileNameEl.textContent = '✓ ' + file.name;
-                fileNameEl.style.color = 'var(--color-success)';
-            }
-        }
+    <!-- Achat 15k-40k -->
+    <div class="step" id="c-a-15-40">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">2 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Autre commande — de 15 000 € à 39 999 € HT</p>
+          <p class="c-body">Deux documents sont nécessaires.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur retenu</div>
+              <div class="pj-item std"><div class="pj-bullet">2</div>Preuve de mise en concurrence</div>
+            </div>
+          </div>
+          <div class="note"><strong>Preuve de mise en concurrence :</strong> devis, demande/proposition par mail (y compris refus), scan de catalogue, copie écran d'un site en ligne, ou tout moyen prouvant la comparaison des offres.</div>
+        </div>
+      </div>
+    </div>
 
-        // ── Summary ──
-        function buildSummary() {
-            const subjectMap = {
-                'information': "Demande d'information",
-                'devis': 'Demande de devis',
-                'partenariat': 'Proposition de partenariat',
-                'support': 'Support technique',
-                'reclamation': 'Réclamation',
-                'autre': 'Autre'
-            };
+    <!-- Achat ≥ 40k -->
+    <div class="step" id="c-a-sup40">
+      <div class="res-card">
+        <div class="res-header ref">
+          <div class="res-icon">🔴</div>
+          <span class="badge ref">Contact obligatoire</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Commande égale ou supérieure à 40 000 € HT</p>
+          <p class="c-body">Au-delà de ce seuil, vous devez <strong>contacter la direction de la commande publique</strong> avant de poursuivre. Ce seuil interne UNICAEN est fixé à 40 000 € HT pour 2026 (le seuil légal est à 60 000 € HT depuis le 1er avril 2026).</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Action requise</p>
+            <div class="pj-list">
+              <div class="pj-item alt"><div class="pj-bullet">!</div>Contacter la direction de la commande publique</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            const rows = [
-                ['Prénom', document.getElementById('firstName').value],
-                ['Nom', document.getElementById('lastName').value],
-                ['Email', document.getElementById('email').value],
-                ['Téléphone', document.getElementById('phone').value || '—'],
-                ['Entreprise', document.getElementById('company').value || '—'],
-                ['Objet', subjectMap[document.getElementById('subject').value] || '—'],
-                ['Priorité', document.querySelector('input[name="priority"]:checked')?.value || 'Normale'],
-                ['Message', document.getElementById('message').value],
-                ['Date souhaitée', document.getElementById('preferredDate').value || '—'],
-                ['Pièce jointe', fileInput.files.length ? fileInput.files[0].name : '—']
-            ];
+    <!-- Centrale achat -->
+    <div class="step" id="c-ap-centrale">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Commande via centrale d'achat (ex : UGAP)</p>
+          <p class="c-body">Quel que soit le montant, un justificatif de la centrale d'achat est nécessaire.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis ou panier de la centrale d'achat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            const body = document.getElementById('summaryBody');
-            body.innerHTML = rows.map(([label, val]) => {
-                const displayVal = val.length > 100 ? val.substring(0, 100) + '…' : val;
-                return `<tr><td>${label}</td><td>${displayVal}</td></tr>`;
-            }).join('');
-        }
+    <!-- Dérogation marché -->
+    <div class="step" id="c-ap-derog">
+      <div class="res-card">
+        <div class="res-header warn">
+          <div class="res-icon">⚠️</div>
+          <span class="badge warn">2 ou 3 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Dérogation à un marché</p>
+          <p class="c-body">Deux options possibles selon le justificatif disponible, puis se référer aux cas généraux (BC simple) pour les pièces complémentaires :</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item ref"><div class="pj-bullet">A</div>Option A : Courrier du (des) fournisseur(s) du marché</div>
+              <div class="pj-item ref"><div class="pj-bullet">B</div>Option B : Certificat de non-recours aux marchés signé</div>
+              <div class="pj-item std"><div class="pj-bullet">+</div>Devis du fournisseur retenu</div>
+              <div class="pj-item std"><div class="pj-bullet">+</div>Pièces des cas généraux (BC simple)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        // ── Submit ──
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+    <!-- Exclusivité -->
+    <div class="step" id="c-ap-exclu">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">3 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Exclusivité — hors financement justifiable</p>
+          <p class="c-body">Trois documents sont nécessaires pour justifier l'exclusivité.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Devis du fournisseur</div>
+              <div class="pj-item std"><div class="pj-bullet">2</div>Certificat d'exclusivité du fournisseur</div>
+              <div class="pj-item std"><div class="pj-bullet">3</div>Attestation du demandeur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            const consent = document.getElementById('consent');
-            const consentError = document.getElementById('consentError');
+    <!-- Repas de travail -->
+    <div class="step" id="c-ap-repas">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Repas de travail</p>
+          <p class="c-body">Un formulaire spécifique disponible sur l'Intranet doit être joint.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Formulaire « repas de travail » (Intranet) — renseigné et signé</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            if (!consent.checked) {
-                consentError.classList.add('visible');
-                consent.setAttribute('aria-invalid', 'true');
-                return;
-            }
-            consentError.classList.remove('visible');
-            consent.removeAttribute('aria-invalid');
+    <!-- Carte achat standard -->
+    <div class="step" id="c-ap-carte">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">1 pièce jointe requise</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Carte achat — achat standard</p>
+          <p class="c-body">La facture acquittée (ou facturette) suffit.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Facture acquittée (ou facturette)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            // Simulate submission
-            const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
-            btn.textContent = 'Envoi en cours…';
+    <!-- Carte achat repas -->
+    <div class="step" id="c-ap-carte-repas">
+      <div class="res-card">
+        <div class="res-header info">
+          <div class="res-icon">📎</div>
+          <span class="badge info">2 pièces jointes requises</span>
+        </div>
+        <div class="res-body">
+          <p class="c-title">Carte achat — repas de travail</p>
+          <p class="c-body">La facture et le formulaire repas de travail sont tous deux obligatoires.</p>
+          <div class="pj-section">
+            <p class="pj-section-title">Pièces à joindre</p>
+            <div class="pj-list">
+              <div class="pj-item std"><div class="pj-bullet">1</div>Facture acquittée (ou facturette)</div>
+              <div class="pj-item std"><div class="pj-bullet">2</div>Formulaire « repas de travail » (Intranet) — renseigné et signé</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            setTimeout(() => {
-                document.getElementById('contactForm').style.display = 'none';
-                document.querySelector('.progress-bar').style.display = 'none';
-                document.getElementById('successScreen').classList.add('visible');
-            }, 1200);
-        });
+    <!-- Navigation -->
+    <div class="nav" id="nav" style="display:none">
+      <button class="btn-nav" id="btn-back" onclick="back()">← Retour</button>
+      <button class="btn-nav" onclick="reset()">↺ Recommencer</button>
+    </div>
 
-        // ── Reset ──
-        function resetForm() {
-            document.getElementById('contactForm').reset();
-            document.getElementById('contactForm').style.display = 'block';
-            document.querySelector('.progress-bar').style.display = 'flex';
-            document.getElementById('successScreen').classList.remove('visible');
-            document.getElementById('submitBtn').disabled = false;
-            document.getElementById('submitBtn').textContent = 'Envoyer ma demande';
-            fileNameEl.textContent = '';
-            charCountEl.textContent = '0';
-            showStep(1);
-        }
+  </div><!-- /card-main -->
 
-        // ── Set min date to today ──
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('preferredDate').setAttribute('min', today);
-    </script>
+  <div class="footer">Direction des Commandes Publiques · Université de Caen Normandie · 2026</div>
+
+</div><!-- /shell -->
+
+<script>
+const hist = [];
+let cur = 's0';
+const steps = { 's0': 0, 's-marche': 1, 's-marche-part': 2, 's-achat': 1, 's-achat-gen': 2, 's-achat-autre': 3, 's-achat-part': 2, 's-carte': 3 };
+const stepLabels = { 's0': 'Démarrage', 's-marche': 'Type de commande', 's-marche-part': 'Situation marché', 's-achat': 'Type de commande', 's-achat-gen': 'Nature', 's-achat-autre': 'Montant', 's-achat-part': 'Cas particulier', 's-carte': 'Carte achat' };
+
+function updateBC() {
+  document.getElementById('bc').innerHTML = hist.map(h => `<span class="bc-i"><span>${h.label}</span></span>`).join('');
+}
+function updateProg(isResult) {
+  const maxSteps = 3;
+  const pct = isResult ? 100 : Math.min(5 + hist.length * 30, 90);
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + ' %';
+  document.getElementById('prog-text').textContent = isResult ? 'Résultat' : (hist.length === 0 ? 'Démarrage' : 'Étape ' + hist.length + ' sur ' + maxSteps);
+}
+function showNav(v) { document.getElementById('nav').style.display = v ? 'flex' : 'none'; }
+
+function go(id, label) {
+  hist.push({ from: cur, label });
+  document.getElementById(cur).classList.remove('active');
+  cur = 's-' + id;
+  document.getElementById(cur).classList.add('active');
+  updateBC(); updateProg(false); showNav(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function show(id) {
+  hist.push({ from: cur, label: 'Résultat' });
+  document.getElementById(cur).classList.remove('active');
+  cur = id;
+  document.getElementById(cur).classList.add('active');
+  updateBC(); updateProg(true); showNav(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function back() {
+  if (!hist.length) return;
+  document.getElementById(cur).classList.remove('active');
+  const prev = hist.pop();
+  cur = prev.from;
+  document.getElementById(cur).classList.add('active');
+  updateBC(); updateProg(false);
+  showNav(hist.length > 0);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function reset() {
+  document.getElementById(cur).classList.remove('active');
+  hist.length = 0;
+  cur = 's0';
+  document.getElementById('s0').classList.add('active');
+  updateBC(); updateProg(false); showNav(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
